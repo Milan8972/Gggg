@@ -5,6 +5,7 @@ AutoCAD 2025 CUIX workspace designer, decompiled source package, and AutoLISP su
 ## What Is Included
 
 - **Web Studio (`src/`)** — Interactive React + TypeScript workbench that previews all 7 `SURVEYPRO` ribbon tabs (60 commands), validates AutoCAD 2025 native shortcut conflicts, runs live survey math (UTM ↔ WGS84, Bowditch/Transit traverse, HI leveling, superelevation, earthwork), includes a live **`.cuix` Decompiler**, and builds downloadable packages directly in the browser.
+- **Windows EXE Installer Source (`installer/`)** — Unobfuscated C# 5.0 WinForms + CLI installer (`SurveyProInstaller.cs`, `Build_SurveyPro_EXE.bat`, `README_EXE.txt`) compiled on GitHub Actions `windows-latest` into the standalone **`SurveyPro_CAD_2025_Setup.exe`** release asset.
 - **Unpacked / Decompiled Package (`SurveyPro_CAD_2025/`)** — Ready-to-browse source deliverables checked directly into this repository:
   - `SurveyPro.cuix` — Open Packaging Conventions (OPC) ZIP archive containing all 9 XML customization parts and 120 embedded PNG icons (`16×16` and `32×32`).
   - `CUIX_Source/` — Decompiled XML parts (`[Content_Types].xml`, `_rels/.rels`, `Header.cui`, `MenuGroup.cui`, `RibbonRoot.cui`, `ToolbarRoot.cui`, `PopMenuRoot.cui`, `KeyboardShortcutRoot.cui`, `WorkspaceRoot.cui`).

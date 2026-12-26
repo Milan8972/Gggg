@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  build-assets:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -48,6 +48,57 @@ jobs:
       - name: Verify release artifacts
         run: ls -lh release/
 
+      - name: Upload built assets artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: surveypro-release-assets
+          path: release/*
+
+  build-windows-exe:
+    needs: build-assets
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built assets artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: surveypro-release-assets
+          path: release
+
+      - name: Compile standalone Windows EXE (SurveyPro_CAD_2025_Setup.exe)
+        shell: cmd
+        run: installer\Build_SurveyPro_EXE.bat
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: surveypro-windows-exe
+          path: release/SurveyPro_CAD_2025_Setup.exe
+
+  publish-release:
+    needs: [build-assets, build-windows-exe]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built assets artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: surveypro-release-assets
+          path: release
+
+      - name: Download Windows EXE artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: surveypro-windows-exe
+          path: release
+
+      - name: Verify all final release assets
+        run: ls -lh release/
+
       - name: Resolve release tag
         id: release_tag
         run: |
@@ -74,6 +125,8 @@ jobs:
           make_latest: 'true'
           fail_on_unmatched_files: true
           files: |
+            release/SurveyPro_CAD_2025_Setup.exe
+            release/SurveyPro_EXE_Source_Decompiled.zip
             release/SurveyPro_CAD_2025.zip
             release/SurveyPro_Decompiled.zip
             release/SurveyPro.cuix

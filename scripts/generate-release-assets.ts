@@ -268,6 +268,25 @@ async function main() {
   });
   writeFileEnsure(path.join(releaseDir, 'SurveyPro_Decompiled.zip'), decompBytes);
 
+  // Assemble decompiled Windows EXE source archive
+  const installerDir = path.join(rootDir, 'installer');
+  if (fs.existsSync(installerDir)) {
+    const exeSrcZip = new JSZip();
+    for (const file of fs.readdirSync(installerDir)) {
+      const fp = path.join(installerDir, file);
+      if (fs.statSync(fp).isFile()) {
+        exeSrcZip.file(file, fs.readFileSync(fp));
+      }
+    }
+    const exeSrcBytes = await exeSrcZip.generateAsync({
+      type: 'uint8array',
+      compression: 'DEFLATE',
+      compressionOptions: { level: 6 },
+    });
+    writeFileEnsure(path.join(releaseDir, 'SurveyPro_EXE_Source_Decompiled.zip'), exeSrcBytes);
+    console.log(`  release/SurveyPro_EXE_Source_Decompiled.zip: ${(exeSrcBytes.byteLength / 1024).toFixed(1)} KB`);
+  }
+
   console.log(
     `Generated SurveyPro_CAD_2025/ (${SURVEY_BUTTONS.length} commands, ${SURVEY_BUTTONS.length * 2} PNG icons, ${Object.keys(cuixParts).length} decompiled CUIX XML parts)`,
   );

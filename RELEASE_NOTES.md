@@ -4,6 +4,8 @@ First public release of **SurveyPro CAD 2025** with the full AutoCAD 2025 CUIX c
 
 ## Release Assets
 
+- `SurveyPro_CAD_2025_Setup.exe` — Standalone 64-bit Windows installer (embeds the full `SurveyPro_CAD_2025.zip` package, includes GUI + **Extract Only** + silent `/S /D=...` mode, and auto-registers `acaddoc.lsp`)
+- `SurveyPro_EXE_Source_Decompiled.zip` — Complete unobfuscated C# 5.0 source (`SurveyProInstaller.cs`, `Build_SurveyPro_EXE.bat`, `README_EXE.txt`)
 - `SurveyPro_CAD_2025.zip` — Complete ready-to-install AutoCAD 2025 package (`SurveyPro.cuix`, 7 `.lsp` files, 120 PNG icons, `CUIX_Source/`, `Menus/`, `Documentation/`, `README.txt`)
 - `SurveyPro_Decompiled.zip` — Unpacked/decompiled source archive (`CUIX_Source/` XML parts, `.lsp` modules, `Menus/`, `Icons/`)
 - `SurveyPro.cuix` — Standalone OPC ZIP customization archive (9 XML parts + 120 embedded icons)
