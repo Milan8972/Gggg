@@ -2,6 +2,8 @@ name: Build & Publish GitHub Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -43,14 +45,28 @@ jobs:
       - name: Generate SurveyPro CAD 2025 package & decompiled assets
         run: npm run release:assets
 
+      - name: Resolve release tag
+        id: release_tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag_name }}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${{ github.ref_name }}"
+          else
+            TAG="v1.0.0"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
-          name: SurveyPro CAD 2025 (${{ github.event.inputs.tag_name || github.ref_name }})
+          tag_name: ${{ steps.release_tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: SurveyPro CAD 2025 (${{ steps.release_tag.outputs.tag }})
           body_path: RELEASE_NOTES.md
           draft: false
           prerelease: false
+          make_latest: 'true'
           files: |
             release/SurveyPro_CAD_2025.zip
             release/SurveyPro_Decompiled.zip
