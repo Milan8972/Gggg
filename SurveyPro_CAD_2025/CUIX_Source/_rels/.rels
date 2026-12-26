@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rIdHeader" Type="http://schemas.autodesk.com/autocad/cuix/2010/header" Target="/Header.cui" />
+  <Relationship Id="rIdMenuGroup" Type="http://schemas.autodesk.com/autocad/cuix/2010/menugroup" Target="/MenuGroup.cui" />
+  <Relationship Id="rIdRibbon" Type="http://schemas.autodesk.com/autocad/cuix/2010/ribbon" Target="/RibbonRoot.cui" />
+  <Relationship Id="rIdToolbar" Type="http://schemas.autodesk.com/autocad/cuix/2010/toolbar" Target="/ToolbarRoot.cui" />
+  <Relationship Id="rIdPopMenu" Type="http://schemas.autodesk.com/autocad/cuix/2010/popmenu" Target="/PopMenuRoot.cui" />
+  <Relationship Id="rIdShortcut" Type="http://schemas.autodesk.com/autocad/cuix/2010/keyboardshortcut" Target="/KeyboardShortcutRoot.cui" />
+  <Relationship Id="rIdWorkspace" Type="http://schemas.autodesk.com/autocad/cuix/2010/workspace" Target="/WorkspaceRoot.cui" />
+</Relationships>

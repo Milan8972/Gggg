@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RibbonRoot>
+  <RibbonPanelSourceCollection>
+        <RibbonPanelSource UID="RPS_home_ws" Text="Workspace">
+          <RibbonRow UID="RR_home_ws">
+            <RibbonCommandButton UID="RBTN_home_load" Id="RBTN_home_load" MenuMacroID="MM_home_load" Text="Load SurveyPro" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_home_inq" Text="Inquiry">
+          <RibbonRow UID="RR_home_inq">
+            <RibbonCommandButton UID="RBTN_home_coord_disp" Id="RBTN_home_coord_disp" MenuMacroID="MM_home_coord_disp" Text="Coord Display" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_home_pt_create" Id="RBTN_home_pt_create" MenuMacroID="MM_home_pt_create" Text="Create Point" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_home_calc" Text="Calculate">
+          <RibbonRow UID="RR_home_calc">
+            <RibbonCommandButton UID="RBTN_home_dist" Id="RBTN_home_dist" MenuMacroID="MM_home_dist" Text="Distance Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_home_area" Id="RBTN_home_area" MenuMacroID="MM_home_area" Text="Area Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_home_cfg" Text="Configuration">
+          <RibbonRow UID="RR_home_cfg">
+            <RibbonCommandButton UID="RBTN_home_settings" Id="RBTN_home_settings" MenuMacroID="MM_home_settings" Text="Settings" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_coord_pts" Text="Coordinates">
+          <RibbonRow UID="RR_coord_pts">
+            <RibbonCommandButton UID="RBTN_coord_pt" Id="RBTN_coord_pt" MenuMacroID="MM_coord_pt" Text="Point Coord" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_coord_p2p" Id="RBTN_coord_p2p" MenuMacroID="MM_coord_p2p" Text="P2P Distance" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_coord_ang" Text="Angles &amp; Lines">
+          <RibbonRow UID="RR_coord_ang">
+            <RibbonCommandButton UID="RBTN_coord_bearing_az" Id="RBTN_coord_bearing_az" MenuMacroID="MM_coord_bearing_az" Text="Bearing &amp; Azimuth" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_coord_azimuth" Id="RBTN_coord_azimuth" MenuMacroID="MM_coord_azimuth" Text="Azimuth" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_coord_xfm" Text="Transform">
+          <RibbonRow UID="RR_coord_xfm">
+            <RibbonCommandButton UID="RBTN_coord_convert" Id="RBTN_coord_convert" MenuMacroID="MM_coord_convert" Text="Coord Convert" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_coord_utm_zone" Id="RBTN_coord_utm_zone" MenuMacroID="MM_coord_utm_zone" Text="UTM Zone Convert" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_coord_ann" Text="Annotation &amp; Export">
+          <RibbonRow UID="RR_coord_ann">
+            <RibbonCommandButton UID="RBTN_coord_label" Id="RBTN_coord_label" MenuMacroID="MM_coord_label" Text="Coord Label" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_coord_export" Id="RBTN_coord_export" MenuMacroID="MM_coord_export" Text="Export Coords" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_surv_trv" Text="Traverse">
+          <RibbonRow UID="RR_surv_trv">
+            <RibbonCommandButton UID="RBTN_surv_traverse" Id="RBTN_surv_traverse" MenuMacroID="MM_surv_traverse" Text="Traverse Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_surv_bowditch" Id="RBTN_surv_bowditch" MenuMacroID="MM_surv_bowditch" Text="Bowditch Rule" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_surv_transit" Id="RBTN_surv_transit" MenuMacroID="MM_surv_transit" Text="Transit Rule" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_surv_lvl" Text="Leveling">
+          <RibbonRow UID="RR_surv_lvl">
+            <RibbonCommandButton UID="RBTN_surv_level" Id="RBTN_surv_level" MenuMacroID="MM_surv_level" Text="Level Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_surv_rl" Id="RBTN_surv_rl" MenuMacroID="MM_surv_rl" Text="RL Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_surv_hi" Id="RBTN_surv_hi" MenuMacroID="MM_surv_hi" Text="HI Method" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_surv_sec" Text="Sections &amp; Offsets">
+          <RibbonRow UID="RR_surv_sec">
+            <RibbonCommandButton UID="RBTN_surv_profile" Id="RBTN_surv_profile" MenuMacroID="MM_surv_profile" Text="Profile Gen" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_surv_xs" Id="RBTN_surv_xs" MenuMacroID="MM_surv_xs" Text="Cross Section" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_surv_offset" Id="RBTN_surv_offset" MenuMacroID="MM_surv_offset" Text="Offset Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_road_aln" Text="Alignment">
+          <RibbonRow UID="RR_road_aln">
+            <RibbonCommandButton UID="RBTN_road_chainage" Id="RBTN_road_chainage" MenuMacroID="MM_road_chainage" Text="Chainage Gen" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_road_stationing" Id="RBTN_road_stationing" MenuMacroID="MM_road_stationing" Text="Align Station" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_road_off" Text="Offsets">
+          <RibbonRow UID="RR_road_off">
+            <RibbonCommandButton UID="RBTN_road_left_off" Id="RBTN_road_left_off" MenuMacroID="MM_road_left_off" Text="Left Offset" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+            <RibbonCommandButton UID="RBTN_road_right_off" Id="RBTN_road_right_off" MenuMacroID="MM_road_right_off" Text="Right Offset" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_road_sec" Text="Sections">
+          <RibbonRow UID="RR_road_sec">
+            <RibbonCommandButton UID="RBTN_road_xs" Id="RBTN_road_xs" MenuMacroID="MM_road_xs" Text="Cross Section" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_road_lsec" Id="RBTN_road_lsec" MenuMacroID="MM_road_lsec" Text="L-Section" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_road_profile" Id="RBTN_road_profile" MenuMacroID="MM_road_profile" Text="Road Profile" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_road_des" Text="Design">
+          <RibbonRow UID="RR_road_des">
+            <RibbonCommandButton UID="RBTN_road_superelev" Id="RBTN_road_superelev" MenuMacroID="MM_road_superelev" Text="Super Elev" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_road_qty" Text="Quantities">
+          <RibbonRow UID="RR_road_qty">
+            <RibbonCommandButton UID="RBTN_road_earthwork" Id="RBTN_road_earthwork" MenuMacroID="MM_road_earthwork" Text="Earthwork Calc" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_road_cutfill" Id="RBTN_road_cutfill" MenuMacroID="MM_road_cutfill" Text="Cut &amp; Fill" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_road_volume" Id="RBTN_road_volume" MenuMacroID="MM_road_volume" Text="Volume Calc" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+            <RibbonCommandButton UID="RBTN_road_quantity" Id="RBTN_road_quantity" MenuMacroID="MM_road_quantity" Text="Road Qty Est" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_cad_geo" Text="Geometry">
+          <RibbonRow UID="RR_cad_geo">
+            <RibbonCommandButton UID="RBTN_cad_join" Id="RBTN_cad_join" MenuMacroID="MM_cad_join" Text="Join Lines" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_cad_pline" Id="RBTN_cad_pline" MenuMacroID="MM_cad_pline" Text="Polyline Tools" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_cad_org" Text="Organization">
+          <RibbonRow UID="RR_cad_org">
+            <RibbonCommandButton UID="RBTN_cad_layers" Id="RBTN_cad_layers" MenuMacroID="MM_cad_layers" Text="Layer Manager" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_cad_blocks" Id="RBTN_cad_blocks" MenuMacroID="MM_cad_blocks" Text="Block Manager" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_cad_txt" Text="Text &amp; IDs">
+          <RibbonRow UID="RR_cad_txt">
+            <RibbonCommandButton UID="RBTN_cad_text_align" Id="RBTN_cad_text_align" MenuMacroID="MM_cad_text_align" Text="Text Align" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_cad_auto_num" Id="RBTN_cad_auto_num" MenuMacroID="MM_cad_auto_num" Text="Auto Number" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+            <RibbonCommandButton UID="RBTN_cad_renumber" Id="RBTN_cad_renumber" MenuMacroID="MM_cad_renumber" Text="Renumber Points" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_cad_qc" Text="Quality Control">
+          <RibbonRow UID="RR_cad_qc">
+            <RibbonCommandButton UID="RBTN_cad_dup" Id="RBTN_cad_dup" MenuMacroID="MM_cad_dup" Text="Duplicate Detect" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_cad_boundary" Id="RBTN_cad_boundary" MenuMacroID="MM_cad_boundary" Text="Boundary Select" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+            <RibbonCommandButton UID="RBTN_cad_cleanup" Id="RBTN_cad_cleanup" MenuMacroID="MM_cad_cleanup" Text="Object Cleanup" ButtonStyle="SmallWithText" Orientation="Horizontal" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_io_imp" Text="Import">
+          <RibbonRow UID="RR_io_imp">
+            <RibbonCommandButton UID="RBTN_io_imp_excel" Id="RBTN_io_imp_excel" MenuMacroID="MM_io_imp_excel" Text="Import Excel" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_io_imp_csv" Id="RBTN_io_imp_csv" MenuMacroID="MM_io_imp_csv" Text="Import CSV" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_io_exp" Text="Export">
+          <RibbonRow UID="RR_io_exp">
+            <RibbonCommandButton UID="RBTN_io_exp_excel" Id="RBTN_io_exp_excel" MenuMacroID="MM_io_exp_excel" Text="Export Excel" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_io_exp_csv" Id="RBTN_io_exp_csv" MenuMacroID="MM_io_exp_csv" Text="Export CSV" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_io_dxf" Text="CAD Exchange">
+          <RibbonRow UID="RR_io_dxf">
+            <RibbonCommandButton UID="RBTN_io_imp_dxf" Id="RBTN_io_imp_dxf" MenuMacroID="MM_io_imp_dxf" Text="Import DXF" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_io_exp_dxf" Id="RBTN_io_exp_dxf" MenuMacroID="MM_io_exp_dxf" Text="Export DXF" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_io_gis" Text="GIS / Earth">
+          <RibbonRow UID="RR_io_gis">
+            <RibbonCommandButton UID="RBTN_io_exp_kml" Id="RBTN_io_exp_kml" MenuMacroID="MM_io_exp_kml" Text="Export KML" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_io_exp_kmz" Id="RBTN_io_exp_kmz" MenuMacroID="MM_io_exp_kmz" Text="Export KMZ" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_set_std" Text="Standards">
+          <RibbonRow UID="RR_set_std">
+            <RibbonCommandButton UID="RBTN_set_units" Id="RBTN_set_units" MenuMacroID="MM_set_units" Text="Unit Settings" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_set_coord" Id="RBTN_set_coord" MenuMacroID="MM_set_coord" Text="Coord Settings" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_set_utm" Id="RBTN_set_utm" MenuMacroID="MM_set_utm" Text="UTM Zone Settings" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_set_layer" Id="RBTN_set_layer" MenuMacroID="MM_set_layer" Text="Layer Settings" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_set_text" Id="RBTN_set_text" MenuMacroID="MM_set_text" Text="Text Settings" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+        <RibbonPanelSource UID="RPS_set_sys" Text="System">
+          <RibbonRow UID="RR_set_sys">
+            <RibbonCommandButton UID="RBTN_set_load_all" Id="RBTN_set_load_all" MenuMacroID="MM_set_load_all" Text="Load All Tools" ButtonStyle="LargeWithText" Orientation="Vertical" />
+            <RibbonCommandButton UID="RBTN_set_about" Id="RBTN_set_about" MenuMacroID="MM_set_about" Text="About SurveyPro" ButtonStyle="LargeWithText" Orientation="Vertical" />
+          </RibbonRow>
+        </RibbonPanelSource>
+  </RibbonPanelSourceCollection>
+  <RibbonTabSourceCollection>
+        <RibbonTabSource UID="RTS_HOME" Text="HOME" KeyTip="H">
+          <RibbonPanelSourceReference PanelId="RPS_home_ws" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_home_inq" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_home_calc" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_home_cfg" ResizeStyle="Default" />
+        </RibbonTabSource>
+        <RibbonTabSource UID="RTS_COORDINATE" Text="COORDINATE" KeyTip="C">
+          <RibbonPanelSourceReference PanelId="RPS_coord_pts" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_coord_ang" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_coord_xfm" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_coord_ann" ResizeStyle="Default" />
+        </RibbonTabSource>
+        <RibbonTabSource UID="RTS_SURVEY" Text="SURVEY" KeyTip="S">
+          <RibbonPanelSourceReference PanelId="RPS_surv_trv" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_surv_lvl" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_surv_sec" ResizeStyle="Default" />
+        </RibbonTabSource>
+        <RibbonTabSource UID="RTS_ROAD_ENGINEERING" Text="ROAD ENGINEERING" KeyTip="R">
+          <RibbonPanelSourceReference PanelId="RPS_road_aln" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_road_off" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_road_sec" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_road_des" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_road_qty" ResizeStyle="Default" />
+        </RibbonTabSource>
+        <RibbonTabSource UID="RTS_CAD_TOOLS" Text="CAD TOOLS" KeyTip="T">
+          <RibbonPanelSourceReference PanelId="RPS_cad_geo" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_cad_org" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_cad_txt" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_cad_qc" ResizeStyle="Default" />
+        </RibbonTabSource>
+        <RibbonTabSource UID="RTS_IMPORT_EXPORT" Text="IMPORT / EXPORT" KeyTip="I">
+          <RibbonPanelSourceReference PanelId="RPS_io_imp" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_io_exp" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_io_dxf" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_io_gis" ResizeStyle="Default" />
+        </RibbonTabSource>
+        <RibbonTabSource UID="RTS_SETTINGS" Text="SETTINGS" KeyTip="E">
+          <RibbonPanelSourceReference PanelId="RPS_set_std" ResizeStyle="Default" />
+          <RibbonPanelSourceReference PanelId="RPS_set_sys" ResizeStyle="Default" />
+        </RibbonTabSource>
+  </RibbonTabSourceCollection>
+</RibbonRoot>

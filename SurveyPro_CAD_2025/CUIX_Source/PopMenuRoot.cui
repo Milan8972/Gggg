@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PopMenuRoot>
+  <PopMenu UID="PM_HOME">
+    <Alias>POP_SP_HOME</Alias>
+    <Name>SurveyPro — HOME</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_home_load">
+          <NameRef>Load SurveyPro</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_load" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_home_coord_disp">
+          <NameRef>Coordinate Display</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_coord_disp" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_home_pt_create">
+          <NameRef>Point Creation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_pt_create" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_home_dist">
+          <NameRef>Distance Calculator</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_dist" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_home_area">
+          <NameRef>Area Calculator</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_area" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_home_settings">
+          <NameRef>Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_settings" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+  <PopMenu UID="PM_COORDINATE">
+    <Alias>POP_SP_COORDINATE</Alias>
+    <Name>SurveyPro — COORDINATE</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_pt">
+          <NameRef>Point Coordinate</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_pt" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_p2p">
+          <NameRef>Point to Point Distance</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_p2p" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_bearing_az">
+          <NameRef>Bearing and Azimuth</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_bearing_az" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_azimuth">
+          <NameRef>Azimuth Tool</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_azimuth" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_convert">
+          <NameRef>Coordinate Conversion</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_convert" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_utm_zone">
+          <NameRef>UTM Zone Conversion</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_utm_zone" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_label">
+          <NameRef>Coordinate Label</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_label" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_coord_export">
+          <NameRef>Export Coordinates</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_coord_export" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+  <PopMenu UID="PM_SURVEY">
+    <Alias>POP_SP_SURVEY</Alias>
+    <Name>SurveyPro — SURVEY</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_traverse">
+          <NameRef>Traverse Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_traverse" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_bowditch">
+          <NameRef>Bowditch Adjustment</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_bowditch" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_transit">
+          <NameRef>Transit Rule</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_transit" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_level">
+          <NameRef>Level Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_level" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_rl">
+          <NameRef>RL Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_rl" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_hi">
+          <NameRef>HI Method</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_hi" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_profile">
+          <NameRef>Profile Generation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_profile" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_xs">
+          <NameRef>Cross Section Generation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_xs" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_surv_offset">
+          <NameRef>Offset Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_surv_offset" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+  <PopMenu UID="PM_ROAD_ENGINEERING">
+    <Alias>POP_SP_ROAD_ENGINEERING</Alias>
+    <Name>SurveyPro — ROAD ENGINEERING</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_chainage">
+          <NameRef>Chainage Generation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_chainage" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_stationing">
+          <NameRef>Alignment Stationing</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_stationing" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_left_off">
+          <NameRef>Left Offset</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_left_off" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_right_off">
+          <NameRef>Right Offset</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_right_off" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_xs">
+          <NameRef>Road Cross Section</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_xs" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_lsec">
+          <NameRef>L-Section</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_lsec" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_profile">
+          <NameRef>Road Profile</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_profile" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_superelev">
+          <NameRef>Super Elevation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_superelev" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_earthwork">
+          <NameRef>Earthwork Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_earthwork" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_cutfill">
+          <NameRef>Cut and Fill Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_cutfill" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_volume">
+          <NameRef>Volume Calculation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_volume" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_road_quantity">
+          <NameRef>Road Quantity Estimation</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_road_quantity" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+  <PopMenu UID="PM_CAD_TOOLS">
+    <Alias>POP_SP_CAD_TOOLS</Alias>
+    <Name>SurveyPro — CAD TOOLS</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_join">
+          <NameRef>Join Lines</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_join" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_pline">
+          <NameRef>Polyline Tools</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_pline" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_layers">
+          <NameRef>Layer Manager</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_layers" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_blocks">
+          <NameRef>Block Manager</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_blocks" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_text_align">
+          <NameRef>Text Alignment</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_text_align" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_auto_num">
+          <NameRef>Automatic Numbering</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_auto_num" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_renumber">
+          <NameRef>Point Renumbering</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_renumber" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_dup">
+          <NameRef>Duplicate Point Detection</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_dup" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_boundary">
+          <NameRef>Boundary Selection</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_boundary" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_cad_cleanup">
+          <NameRef>Object Cleanup</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_cad_cleanup" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+  <PopMenu UID="PM_IMPORT_EXPORT">
+    <Alias>POP_SP_IMPORT_EXPORT</Alias>
+    <Name>SurveyPro — IMPORT / EXPORT</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_imp_excel">
+          <NameRef>Import Excel</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_imp_excel" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_imp_csv">
+          <NameRef>Import CSV</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_imp_csv" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_exp_excel">
+          <NameRef>Export Excel</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_exp_excel" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_exp_csv">
+          <NameRef>Export CSV</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_exp_csv" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_imp_dxf">
+          <NameRef>Import DXF</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_imp_dxf" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_exp_dxf">
+          <NameRef>Export DXF</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_exp_dxf" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_exp_kml">
+          <NameRef>Export KML</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_exp_kml" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_io_exp_kmz">
+          <NameRef>Export KMZ</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_io_exp_kmz" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+  <PopMenu UID="PM_SETTINGS">
+    <Alias>POP_SP_SETTINGS</Alias>
+    <Name>SurveyPro — SETTINGS</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_units">
+          <NameRef>Unit Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_units" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_coord">
+          <NameRef>Coordinate Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_coord" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_utm">
+          <NameRef>UTM Zone Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_utm" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_layer">
+          <NameRef>Layer Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_layer" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_text">
+          <NameRef>Text Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_text" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_load_all">
+          <NameRef>Load All Tools</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_load_all" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_set_about">
+          <NameRef>About SurveyPro</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_set_about" />
+          </MenuItem>
+        </PopMenuItem>
+  </PopMenu>
+</PopMenuRoot>

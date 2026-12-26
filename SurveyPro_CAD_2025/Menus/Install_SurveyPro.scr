@@ -1,0 +1,8 @@
+; SurveyPro CAD 2025 Automated AutoCAD Script (Install_SurveyPro.scr)
+; Run inside AutoCAD 2025 via SCRIPT command after copying files to C:\SurveyPro_CAD_2025
+FILEDIA 0
+(if (not (menugroup "SURVEYPRO")) (command "_.CUILOAD" "C:/SurveyPro_CAD_2025/SurveyPro.cuix"))
+(load "C:/SurveyPro_CAD_2025/SurveyPro_Main.lsp")
+(c:SP_MAIN)
+_.RIBBON
+FILEDIA 1

@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MenuGroup Name="SURVEYPRO" DisplayName="SURVEYPRO">
+  <MacroGroup Name="SurveyProMacros">
+      <MenuMacro UID="MM_home_load">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Load SurveyPro</Name>
+          <Command>^C^C^PSP_MAIN </Command>
+          <HelpString>Initialize SurveyPro workspace, layers, and all AutoLISP tool modules.</HelpString>
+          <SmallImage Name="sp_home_load_16.png" />
+          <LargeImage Name="sp_home_load_32.png" />
+          <CLICommand>SP_MAIN</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_home_coord_disp">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Coordinate Display</Name>
+          <Command>^C^C^PSP_COORD_DISP </Command>
+          <HelpString>Pick points to display live P, E, N, Z, D readout in the command line.</HelpString>
+          <SmallImage Name="sp_home_coord_disp_16.png" />
+          <LargeImage Name="sp_home_coord_disp_32.png" />
+          <CLICommand>SP_COORD_DISP</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_home_pt_create">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Point Creation</Name>
+          <Command>^C^C^PSP_PT_CREATE </Command>
+          <HelpString>Create a survey point with P, E, N, Z, D attributes and station marker.</HelpString>
+          <SmallImage Name="sp_home_pt_create_16.png" />
+          <LargeImage Name="sp_home_pt_create_32.png" />
+          <CLICommand>SP_PT_CREATE</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_home_dist">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Distance Calculator</Name>
+          <Command>^C^C^PSP_DIST </Command>
+          <HelpString>Compute horizontal, vertical, and slope distance between two points.</HelpString>
+          <SmallImage Name="sp_home_dist_16.png" />
+          <LargeImage Name="sp_home_dist_32.png" />
+          <CLICommand>SP_DIST</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_home_area">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Area Calculator</Name>
+          <Command>^C^C^PSP_AREA </Command>
+          <HelpString>Measure closed polyline or picked boundary area in m², hectares, and acres.</HelpString>
+          <SmallImage Name="sp_home_area_16.png" />
+          <LargeImage Name="sp_home_area_32.png" />
+          <CLICommand>SP_AREA</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_home_settings">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Settings</Name>
+          <Command>^C^C^PSP_SETTINGS </Command>
+          <HelpString>Configure SurveyPro UTM zone, decimal precision, text height, and layer prefix.</HelpString>
+          <SmallImage Name="sp_home_settings_16.png" />
+          <LargeImage Name="sp_home_settings_32.png" />
+          <CLICommand>SP_SETTINGS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_pt">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Point Coordinate</Name>
+          <Command>^C^C^PSP_PT_COORD </Command>
+          <HelpString>Read and optionally place a coordinate callout leader (E, N, Z).</HelpString>
+          <SmallImage Name="sp_coord_pt_16.png" />
+          <LargeImage Name="sp_coord_pt_32.png" />
+          <CLICommand>SP_PT_COORD</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_p2p">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Point to Point Distance</Name>
+          <Command>^C^C^PSP_P2P_DIST </Command>
+          <HelpString>Calculate chained 2D/3D distances across multiple picked survey points.</HelpString>
+          <SmallImage Name="sp_coord_p2p_16.png" />
+          <LargeImage Name="sp_coord_p2p_32.png" />
+          <CLICommand>SP_P2P_DIST</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_bearing_az">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Bearing and Azimuth</Name>
+          <Command>^C^C^PSP_BEARING </Command>
+          <HelpString>Compute quadrant bearing (QB) and whole-circle azimuth (WCB) in DMS.</HelpString>
+          <SmallImage Name="sp_coord_bearing_16.png" />
+          <LargeImage Name="sp_coord_bearing_32.png" />
+          <CLICommand>SP_BEARING</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_azimuth">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Azimuth Tool</Name>
+          <Command>^C^C^PSP_AZIMUTH </Command>
+          <HelpString>Compute clockwise whole-circle azimuth from North in degrees, minutes, seconds.</HelpString>
+          <SmallImage Name="sp_coord_azimuth_16.png" />
+          <LargeImage Name="sp_coord_azimuth_32.png" />
+          <CLICommand>SP_AZIMUTH</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_convert">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Coordinate Conversion</Name>
+          <Command>^C^C^PSP_COORD_CONV </Command>
+          <HelpString>Convert between UTM (E, N) and WGS84 Geographic (Latitude, Longitude).</HelpString>
+          <SmallImage Name="sp_coord_convert_16.png" />
+          <LargeImage Name="sp_coord_convert_32.png" />
+          <CLICommand>SP_COORD_CONV</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_utm_zone">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>UTM Zone Conversion</Name>
+          <Command>^C^C^PSP_UTM_ZONE_CONV </Command>
+          <HelpString>Reproject E, N coordinates from one WGS84 UTM zone to an adjacent zone.</HelpString>
+          <SmallImage Name="sp_coord_utm_16.png" />
+          <LargeImage Name="sp_coord_utm_32.png" />
+          <CLICommand>SP_UTM_ZONE_CONV</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_label">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Coordinate Label</Name>
+          <Command>^C^C^PSP_COORD_LABEL </Command>
+          <HelpString>Annotate selected points with formatted E/N/Z leader callouts.</HelpString>
+          <SmallImage Name="sp_coord_label_16.png" />
+          <LargeImage Name="sp_coord_label_32.png" />
+          <CLICommand>SP_COORD_LABEL</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_coord_export">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Export Coordinates</Name>
+          <Command>^C^C^PSP_EXP_COORDS </Command>
+          <HelpString>Export selected POINT entities or polyline vertices to P,E,N,Z,D CSV.</HelpString>
+          <SmallImage Name="sp_coord_export_16.png" />
+          <LargeImage Name="sp_coord_export_32.png" />
+          <CLICommand>SP_EXP_COORDS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_traverse">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Traverse Calculation</Name>
+          <Command>^C^C^PSP_TRAVERSE </Command>
+          <HelpString>Compute traverse leg bearings, latitudes, departures, and misclosure.</HelpString>
+          <SmallImage Name="sp_surv_traverse_16.png" />
+          <LargeImage Name="sp_surv_traverse_32.png" />
+          <CLICommand>SP_TRAVERSE</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_bowditch">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Bowditch Adjustment</Name>
+          <Command>^C^C^PSP_BOWDITCH </Command>
+          <HelpString>Adjust a closed traverse using the Compass (Bowditch) Rule.</HelpString>
+          <SmallImage Name="sp_surv_bowditch_16.png" />
+          <LargeImage Name="sp_surv_bowditch_32.png" />
+          <CLICommand>SP_BOWDITCH</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_transit">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Transit Rule</Name>
+          <Command>^C^C^PSP_TRANSIT </Command>
+          <HelpString>Adjust a closed traverse using the Transit Rule (angle-weighted).</HelpString>
+          <SmallImage Name="sp_surv_transit_16.png" />
+          <LargeImage Name="sp_surv_transit_32.png" />
+          <CLICommand>SP_TRANSIT</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_level">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Level Calculation</Name>
+          <Command>^C^C^PSP_LEVEL </Command>
+          <HelpString>Run Rise &amp; Fall leveling reduction with automatic arithmetic checks.</HelpString>
+          <SmallImage Name="sp_surv_level_16.png" />
+          <LargeImage Name="sp_surv_level_32.png" />
+          <CLICommand>SP_LEVEL</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_rl">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>RL Calculation</Name>
+          <Command>^C^C^PSP_RL_CALC </Command>
+          <HelpString>Calculate Reduced Level (RL) from known benchmark RL, BS, and FS/IS.</HelpString>
+          <SmallImage Name="sp_surv_rl_16.png" />
+          <LargeImage Name="sp_surv_rl_32.png" />
+          <CLICommand>SP_RL_CALC</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_hi">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>HI Method</Name>
+          <Command>^C^C^PSP_HI_METHOD </Command>
+          <HelpString>Height of Instrument (Collimation) leveling calculation and check.</HelpString>
+          <SmallImage Name="sp_surv_hi_16.png" />
+          <LargeImage Name="sp_surv_hi_32.png" />
+          <CLICommand>SP_HI_METHOD</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_profile">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Profile Generation</Name>
+          <Command>^C^C^PSP_PROFILE </Command>
+          <HelpString>Generate longitudinal ground profile grid with datum and vertical exaggeration.</HelpString>
+          <SmallImage Name="sp_surv_profile_16.png" />
+          <LargeImage Name="sp_surv_profile_32.png" />
+          <CLICommand>SP_PROFILE</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_xs">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Cross Section Generation</Name>
+          <Command>^C^C^PSP_CROSS_SECTION </Command>
+          <HelpString>Draw survey cross-section with offset/elevation band table.</HelpString>
+          <SmallImage Name="sp_surv_xs_16.png" />
+          <LargeImage Name="sp_surv_xs_32.png" />
+          <CLICommand>SP_CROSS_SECTION</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_surv_offset">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Offset Calculation</Name>
+          <Command>^C^C^PSP_OFFSET </Command>
+          <HelpString>Compute station chainage and perpendicular offset (L/R) from baseline.</HelpString>
+          <SmallImage Name="sp_surv_offset_16.png" />
+          <LargeImage Name="sp_surv_offset_32.png" />
+          <CLICommand>SP_OFFSET</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_chainage">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Chainage Generation</Name>
+          <Command>^C^C^PSP_CHAINAGE </Command>
+          <HelpString>Label stations (0+000, 0+020...) and perpendicular tick marks along an alignment.</HelpString>
+          <SmallImage Name="sp_road_chainage_16.png" />
+          <LargeImage Name="sp_road_chainage_32.png" />
+          <CLICommand>SP_CHAINAGE</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_stationing">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Alignment Stationing</Name>
+          <Command>^C^C^PSP_ALIGN_STATION </Command>
+          <HelpString>Annotate major/minor stations, start/end chainage, and PI vertices.</HelpString>
+          <SmallImage Name="sp_road_station_16.png" />
+          <LargeImage Name="sp_road_station_32.png" />
+          <CLICommand>SP_ALIGN_STATION</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_left_off">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Left Offset</Name>
+          <Command>^C^C^PSP_LEFT_OFFSET </Command>
+          <HelpString>Create a parallel left-side alignment offset polyline on SP_ROAD_OFFSET.</HelpString>
+          <SmallImage Name="sp_road_left_off_16.png" />
+          <LargeImage Name="sp_road_left_off_32.png" />
+          <CLICommand>SP_LEFT_OFFSET</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_right_off">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Right Offset</Name>
+          <Command>^C^C^PSP_RIGHT_OFFSET </Command>
+          <HelpString>Create a parallel right-side alignment offset polyline on SP_ROAD_OFFSET.</HelpString>
+          <SmallImage Name="sp_road_right_off_16.png" />
+          <LargeImage Name="sp_road_right_off_32.png" />
+          <CLICommand>SP_RIGHT_OFFSET</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_xs">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Road Cross Section</Name>
+          <Command>^C^C^PSP_ROAD_XS </Command>
+          <HelpString>Draft typical road cross-section with carriageway, crown, shoulders, and slopes.</HelpString>
+          <SmallImage Name="sp_road_xs_16.png" />
+          <LargeImage Name="sp_road_xs_32.png" />
+          <CLICommand>SP_ROAD_XS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_lsec">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>L-Section</Name>
+          <Command>^C^C^PSP_LSECTION </Command>
+          <HelpString>Generate highway L-Section with Existing Ground vs Proposed Formation Line.</HelpString>
+          <SmallImage Name="sp_road_lsec_16.png" />
+          <LargeImage Name="sp_road_lsec_32.png" />
+          <CLICommand>SP_LSECTION</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_profile">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Road Profile</Name>
+          <Command>^C^C^PSP_ROAD_PROFILE </Command>
+          <HelpString>Calculate longitudinal grade, vertical curve PVI elevation, and K-value.</HelpString>
+          <SmallImage Name="sp_road_profile_16.png" />
+          <LargeImage Name="sp_road_profile_32.png" />
+          <CLICommand>SP_ROAD_PROFILE</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_superelev">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Super Elevation</Name>
+          <Command>^C^C^PSP_SUPERELEV </Command>
+          <HelpString>Compute design superelevation (e), runout length, and tangent runoff.</HelpString>
+          <SmallImage Name="sp_road_superelev_16.png" />
+          <LargeImage Name="sp_road_superelev_32.png" />
+          <CLICommand>SP_SUPERELEV</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_earthwork">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Earthwork Calculation</Name>
+          <Command>^C^C^PSP_EARTHWORK </Command>
+          <HelpString>Compute cross-sectional earthwork area and cumulative volume between stations.</HelpString>
+          <SmallImage Name="sp_road_earthwork_16.png" />
+          <LargeImage Name="sp_road_earthwork_32.png" />
+          <CLICommand>SP_EARTHWORK</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_cutfill">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Cut and Fill Calculation</Name>
+          <Command>^C^C^PSP_CUT_FILL </Command>
+          <HelpString>Compare Existing Ground (EGL) vs Formation Level (FRL) for cut/fill depth.</HelpString>
+          <SmallImage Name="sp_road_cutfill_16.png" />
+          <LargeImage Name="sp_road_cutfill_32.png" />
+          <CLICommand>SP_CUT_FILL</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_volume">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Volume Calculation</Name>
+          <Command>^C^C^PSP_VOLUME </Command>
+          <HelpString>Calculate prismoidal or average-end-area volume from A1, A2, Am, and L.</HelpString>
+          <SmallImage Name="sp_road_volume_16.png" />
+          <LargeImage Name="sp_road_volume_32.png" />
+          <CLICommand>SP_VOLUME</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_road_quantity">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Road Quantity Estimation</Name>
+          <Command>^C^C^PSP_ROAD_QTY </Command>
+          <HelpString>Estimate pavement layer quantities (subgrade, GSB, WMM, DBM, BC).</HelpString>
+          <SmallImage Name="sp_road_qty_16.png" />
+          <LargeImage Name="sp_road_qty_32.png" />
+          <CLICommand>SP_ROAD_QTY</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_join">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Join Lines</Name>
+          <Command>^C^C^PSP_JOIN_LINES </Command>
+          <HelpString>Convert and join selected lines/arcs into continuous LWPolylines.</HelpString>
+          <SmallImage Name="sp_cad_join_16.png" />
+          <LargeImage Name="sp_cad_join_32.png" />
+          <CLICommand>SP_JOIN_LINES</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_pline">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Polyline Tools</Name>
+          <Command>^C^C^PSP_PLINE_TOOLS </Command>
+          <HelpString>Reverse direction, report vertex count/length, close, or weed duplicate vertices.</HelpString>
+          <SmallImage Name="sp_cad_pline_16.png" />
+          <LargeImage Name="sp_cad_pline_32.png" />
+          <CLICommand>SP_PLINE_TOOLS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_layers">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Layer Manager</Name>
+          <Command>^C^C^PSP_LAYER_MGR </Command>
+          <HelpString>Create and standardize all SurveyPro CAD engineering layers in one click.</HelpString>
+          <SmallImage Name="sp_cad_layers_16.png" />
+          <LargeImage Name="sp_cad_layers_32.png" />
+          <CLICommand>SP_LAYER_MGR</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_blocks">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Block Manager</Name>
+          <Command>^C^C^PSP_BLOCK_MGR </Command>
+          <HelpString>List, count, and generate standard survey benchmark/control marker blocks.</HelpString>
+          <SmallImage Name="sp_cad_blocks_16.png" />
+          <LargeImage Name="sp_cad_blocks_32.png" />
+          <CLICommand>SP_BLOCK_MGR</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_text_align">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Text Alignment</Name>
+          <Command>^C^C^PSP_TEXT_ALIGN </Command>
+          <HelpString>Align selected TEXT/MTEXT entities vertically or along a target X/Y axis.</HelpString>
+          <SmallImage Name="sp_cad_text_align_16.png" />
+          <LargeImage Name="sp_cad_text_align_32.png" />
+          <CLICommand>SP_TEXT_ALIGN</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_auto_num">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Automatic Numbering</Name>
+          <Command>^C^C^PSP_AUTO_NUM </Command>
+          <HelpString>Click locations to place sequential numbered point IDs with optional prefix.</HelpString>
+          <SmallImage Name="sp_cad_auto_num_16.png" />
+          <LargeImage Name="sp_cad_auto_num_32.png" />
+          <CLICommand>SP_AUTO_NUM</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_renumber">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Point Renumbering</Name>
+          <Command>^C^C^PSP_RENUMBER </Command>
+          <HelpString>Batch renumber selected point label text sequentially by selection or Easting.</HelpString>
+          <SmallImage Name="sp_cad_renumber_16.png" />
+          <LargeImage Name="sp_cad_renumber_32.png" />
+          <CLICommand>SP_RENUMBER</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_dup">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Duplicate Point Detection</Name>
+          <Command>^C^C^PSP_DUP_DETECT </Command>
+          <HelpString>Scan POINT entities within a tolerance radius and mark duplicates with circles.</HelpString>
+          <SmallImage Name="sp_cad_dup_16.png" />
+          <LargeImage Name="sp_cad_dup_32.png" />
+          <CLICommand>SP_DUP_DETECT</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_boundary">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Boundary Selection</Name>
+          <Command>^C^C^PSP_BOUNDARY </Command>
+          <HelpString>Create a closed boundary polyline on SP_BOUNDARY around an interior pick.</HelpString>
+          <SmallImage Name="sp_cad_boundary_16.png" />
+          <LargeImage Name="sp_cad_boundary_32.png" />
+          <CLICommand>SP_BOUNDARY</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_cad_cleanup">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Object Cleanup</Name>
+          <Command>^C^C^PSP_CLEANUP </Command>
+          <HelpString>Remove zero-length lines, empty text, audit, and purge unused definitions.</HelpString>
+          <SmallImage Name="sp_cad_cleanup_16.png" />
+          <LargeImage Name="sp_cad_cleanup_32.png" />
+          <CLICommand>SP_CLEANUP</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_imp_excel">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Import Excel</Name>
+          <Command>^C^C^PSP_IMP_EXCEL </Command>
+          <HelpString>Import survey points saved from Excel (.csv / tab-delimited .txt) as P,E,N,Z,D.</HelpString>
+          <SmallImage Name="sp_io_imp_excel_16.png" />
+          <LargeImage Name="sp_io_imp_excel_32.png" />
+          <CLICommand>SP_IMP_EXCEL</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_imp_csv">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Import CSV</Name>
+          <Command>^C^C^PSP_IMP_CSV </Command>
+          <HelpString>Import P,E,N,Z,D comma-separated survey file into AutoCAD ModelSpace.</HelpString>
+          <SmallImage Name="sp_io_imp_csv_16.png" />
+          <LargeImage Name="sp_io_imp_csv_32.png" />
+          <CLICommand>SP_IMP_CSV</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_exp_excel">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Export Excel</Name>
+          <Command>^C^C^PSP_EXP_EXCEL </Command>
+          <HelpString>Export selected survey points as Excel-ready UTF-8 CSV (.csv with BOM).</HelpString>
+          <SmallImage Name="sp_io_exp_excel_16.png" />
+          <LargeImage Name="sp_io_exp_excel_32.png" />
+          <CLICommand>SP_EXP_EXCEL</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_exp_csv">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Export CSV</Name>
+          <Command>^C^C^PSP_EXP_CSV </Command>
+          <HelpString>Export selected POINT entities or polyline vertices to clean CSV.</HelpString>
+          <SmallImage Name="sp_io_exp_csv_16.png" />
+          <LargeImage Name="sp_io_exp_csv_32.png" />
+          <CLICommand>SP_EXP_CSV</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_imp_dxf">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Import DXF</Name>
+          <Command>^C^C^PSP_IMP_DXF </Command>
+          <HelpString>Import an external DXF file into the current drawing via AutoCAD DXFIN.</HelpString>
+          <SmallImage Name="sp_io_imp_dxf_16.png" />
+          <LargeImage Name="sp_io_imp_dxf_32.png" />
+          <CLICommand>SP_IMP_DXF</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_exp_dxf">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Export DXF</Name>
+          <Command>^C^C^PSP_EXP_DXF </Command>
+          <HelpString>Export selected survey objects to a clean AutoCAD 2018/2025 DXF file.</HelpString>
+          <SmallImage Name="sp_io_exp_dxf_16.png" />
+          <LargeImage Name="sp_io_exp_dxf_32.png" />
+          <CLICommand>SP_EXP_DXF</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_exp_kml">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Export KML</Name>
+          <Command>^C^C^PSP_EXP_KML </Command>
+          <HelpString>Convert selected UTM points/polylines to WGS84 Google Earth KML.</HelpString>
+          <SmallImage Name="sp_io_exp_kml_16.png" />
+          <LargeImage Name="sp_io_exp_kml_32.png" />
+          <CLICommand>SP_EXP_KML</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_io_exp_kmz">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Export KMZ</Name>
+          <Command>^C^C^PSP_EXP_KMZ </Command>
+          <HelpString>Export WGS84 KML and compress to .kmz via Windows PowerShell Compress-Archive.</HelpString>
+          <SmallImage Name="sp_io_exp_kmz_16.png" />
+          <LargeImage Name="sp_io_exp_kmz_32.png" />
+          <CLICommand>SP_EXP_KMZ</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_units">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Unit Settings</Name>
+          <Command>^C^C^PSP_UNIT_SETTINGS </Command>
+          <HelpString>Set AutoCAD INSUNITS to Meters (6), LUNITS decimal, and display precision.</HelpString>
+          <SmallImage Name="sp_set_units_16.png" />
+          <LargeImage Name="sp_set_units_32.png" />
+          <CLICommand>SP_UNIT_SETTINGS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_coord">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Coordinate Settings</Name>
+          <Command>^C^C^PSP_COORD_SETTINGS </Command>
+          <HelpString>Toggle coordinate export/import format (P,E,N,Z,D or P,N,E,Z,D).</HelpString>
+          <SmallImage Name="sp_set_coord_16.png" />
+          <LargeImage Name="sp_set_coord_32.png" />
+          <CLICommand>SP_COORD_SETTINGS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_utm">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>UTM Zone Settings</Name>
+          <Command>^C^C^PSP_UTM_SETTINGS </Command>
+          <HelpString>Set active WGS84 UTM Zone (1–60) and Hemisphere (N/S).</HelpString>
+          <SmallImage Name="sp_set_utm_16.png" />
+          <LargeImage Name="sp_set_utm_32.png" />
+          <CLICommand>SP_UTM_SETTINGS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_layer">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Layer Settings</Name>
+          <Command>^C^C^PSP_LAYER_SETTINGS </Command>
+          <HelpString>Configure SurveyPro layer prefix and recreate missing standard layers.</HelpString>
+          <SmallImage Name="sp_set_layer_16.png" />
+          <LargeImage Name="sp_set_layer_32.png" />
+          <CLICommand>SP_LAYER_SETTINGS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_text">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Text Settings</Name>
+          <Command>^C^C^PSP_TEXT_SETTINGS </Command>
+          <HelpString>Set annotation text height and point marker size (meters).</HelpString>
+          <SmallImage Name="sp_set_text_16.png" />
+          <LargeImage Name="sp_set_text_32.png" />
+          <CLICommand>SP_TEXT_SETTINGS</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_load_all">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Load All Tools</Name>
+          <Command>^C^C^PSP_LOAD_ALL </Command>
+          <HelpString>Reload all five SurveyPro_Tools AutoLISP modules from disk.</HelpString>
+          <SmallImage Name="sp_set_load_all_16.png" />
+          <LargeImage Name="sp_set_load_all_32.png" />
+          <CLICommand>SP_LOAD_ALL</CLICommand>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_set_about">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>About SurveyPro</Name>
+          <Command>^C^C^PSP_ABOUT </Command>
+          <HelpString>Display SurveyPro CAD 2025 version, active settings, and loaded modules.</HelpString>
+          <SmallImage Name="sp_set_about_16.png" />
+          <LargeImage Name="sp_set_about_32.png" />
+          <CLICommand>SP_ABOUT</CLICommand>
+        </Macro>
+      </MenuMacro>
+  </MacroGroup>
+</MenuGroup>

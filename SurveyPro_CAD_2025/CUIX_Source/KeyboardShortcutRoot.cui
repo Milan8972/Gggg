@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<KeyboardShortcutRoot>
+  <Accelerator UID="ACC_home_load">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_home_load" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+A" />
+    <Name>Load SurveyPro</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_home_coord_disp">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_home_coord_disp" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+B" />
+    <Name>Coordinate Display</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_home_pt_create">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_home_pt_create" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+C" />
+    <Name>Point Creation</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_home_dist">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_home_dist" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+D" />
+    <Name>Distance Calculator</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_home_area">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_home_area" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+E" />
+    <Name>Area Calculator</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_home_settings">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_home_settings" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+F" />
+    <Name>Settings</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_coord_pt">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_coord_pt" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+G" />
+    <Name>Point Coordinate</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_coord_p2p">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_coord_p2p" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+H" />
+    <Name>Point to Point Distance</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_coord_bearing_az">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_coord_bearing_az" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+I" />
+    <Name>Bearing and Azimuth</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_coord_azimuth">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_coord_azimuth" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+J" />
+    <Name>Azimuth Tool</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_coord_convert">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_coord_convert" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+K" />
+    <Name>Coordinate Conversion</Name>
+  </Accelerator>
+  <Accelerator UID="ACC_coord_utm_zone">
+    <MenuItem>
+      <MacroRef MenuMacroID="MM_coord_utm_zone" />
+    </MenuItem>
+    <AcceleratorKey Key="CTRL+ALT+L" />
+    <Name>UTM Zone Conversion</Name>
+  </Accelerator>
+</KeyboardShortcutRoot>

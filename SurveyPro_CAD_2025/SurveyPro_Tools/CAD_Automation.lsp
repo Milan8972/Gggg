@@ -1,0 +1,192 @@
+;;; ============================================================================
+;;; SurveyPro CAD 2025 — CAD Automation Module (CAD_Automation.lsp)
+;;; Join Lines, Polyline Tools, Layers, Blocks, Text Align, Numbering, QC
+;;; ============================================================================
+
+(vl-load-com)
+
+;; 1. Join Lines into continuous LWPolyline
+(defun c:SP_JOIN_LINES ( / ss fuzz)
+  (sp:begin-cmd)
+  (setq ss (ssget '((0 . "LINE,ARC,LWPOLYLINE"))))
+  (if ss
+    (progn
+      (setq fuzz (getreal "\nJoin fuzz distance (m) <0.01>: "))
+      (if (null fuzz) (setq fuzz 0.01))
+      (vl-cmdf "_.PEDIT" "_M" ss "" "_Y" "_J" fuzz "")
+      (princ (strcat "\n[SurveyPro] Joined " (itoa (sslength ss)) " entities."))
+    )
+  )
+  (sp:end-cmd)
+)
+
+;; 2. Polyline Utility Info
+(defun c:SP_PLINE_TOOLS ( / ent len cnt closed)
+  (setq ent (car (entsel "\nSelect polyline: ")))
+  (if (and ent (wcmatch (cdr (assoc 0 (entget ent))) "*POLYLINE"))
+    (progn
+      (setq len    (vlax-curve-getDistAtParam ent (vlax-curve-getEndParam ent))
+            cnt    (fix (1+ (vlax-curve-getEndParam ent)))
+            closed (if (vlax-curve-isClosed ent) "Closed" "Open"))
+      (princ (strcat "\n  Polyline: " closed " | Vertices=" (itoa cnt) " | Length=" (sp:fmt len) " m"))
+    )
+    (princ "\n[SurveyPro] Selected object is not a polyline.")
+  )
+  (princ)
+)
+
+;; 3. Layer Manager Setup
+(defun c:SP_LAYER_MGR ()
+  (sp:init-layers)
+  (princ (strcat "\n[SurveyPro] All standard layers initialized with prefix '" *SP:LAYER-PREFIX* "'."))
+  (princ)
+)
+
+;; 4. Block Manager — creates standard benchmark marker block if absent
+(defun c:SP_BLOCK_MGR ( / bname)
+  (sp:begin-cmd)
+  (setq bname "SP_BM_MARKER")
+  (if (not (tblsearch "BLOCK" bname))
+    (progn
+      (entmake (list '(0 . "BLOCK") (cons 2 bname) '(70 . 0) '(10 0.0 0.0 0.0)))
+      (entmake '((0 . "CIRCLE") (10 0.0 0.0 0.0) (40 . 0.6)))
+      (entmake '((0 . "LINE") (10 -1.0 0.0 0.0) (11 1.0 0.0 0.0)))
+      (entmake '((0 . "LINE") (10 0.0 -1.0 0.0) (11 0.0 1.0 0.0)))
+      (entmake '((0 . "ENDBLK")))
+      (princ "\n[SurveyPro] Created standard block SP_BM_MARKER.")
+    )
+    (princ "\n[SurveyPro] Block SP_BM_MARKER is already defined.")
+  )
+  (sp:end-cmd)
+)
+
+;; 5. Text Alignment (Vertical X align)
+(defun c:SP_TEXT_ALIGN ( / ss refPt targetX i ed pt)
+  (sp:begin-cmd)
+  (setq ss (ssget '((0 . "TEXT"))))
+  (if (and ss (setq refPt (getpoint "\nPick alignment X reference point: ")))
+    (progn
+      (setq targetX (car refPt) i 0)
+      (while (< i (sslength ss))
+        (setq ed (entget (ssname ss i))
+              pt (cdr (assoc 10 ed)))
+        (entmod (subst (cons 10 (list targetX (cadr pt) (caddr pt))) (assoc 10 ed) ed))
+        (setq i (1+ i))
+      )
+      (princ (strcat "\n[SurveyPro] Aligned " (itoa (sslength ss)) " TEXT entities."))
+    )
+  )
+  (sp:end-cmd)
+)
+
+;; 6. Automatic Numbering
+(defun c:SP_AUTO_NUM ( / pfx num pt lyr)
+  (sp:begin-cmd)
+  (setq lyr (sp:ensure-layer "POINT_TEXT" 2)
+        pfx (getstring T "\nPrefix <P>: "))
+  (if (= pfx "") (setq pfx "P"))
+  (setq num (getint "\nStarting number <1>: "))
+  (if (null num) (setq num 1))
+  (while (setq pt (getpoint (strcat "\nPick location for " pfx (itoa num) " (Enter to stop): ")))
+    (sp:make-text pt (strcat pfx (itoa num)) *SP:TEXT-HT* 0.0 lyr)
+    (setq num (1+ num))
+  )
+  (sp:end-cmd)
+)
+
+;; 7. Point Renumbering
+(defun c:SP_RENUMBER ( / ss pfx num i ed)
+  (sp:begin-cmd)
+  (setq ss (ssget '((0 . "TEXT"))))
+  (if ss
+    (progn
+      (setq pfx (getstring T "\nNew prefix <P>: "))
+      (if (= pfx "") (setq pfx "P"))
+      (setq num (getint "\nStarting number <1>: "))
+      (if (null num) (setq num 1))
+      (setq i 0)
+      (while (< i (sslength ss))
+        (setq ed (entget (ssname ss i)))
+        (entmod (subst (cons 1 (strcat pfx (itoa num))) (assoc 1 ed) ed))
+        (setq num (1+ num) i (1+ i))
+      )
+      (princ (strcat "\n[SurveyPro] Renumbered " (itoa (sslength ss)) " labels."))
+    )
+  )
+  (sp:end-cmd)
+)
+
+;; 8. Duplicate Point Detection
+(defun c:SP_DUP_DETECT ( / ss tol pts i j p1 p2 hits lyr)
+  (sp:begin-cmd)
+  (setq lyr (sp:ensure-layer "QC_DUPLICATES" 1)
+        ss  (ssget "X" '((0 . "POINT"))))
+  (if ss
+    (progn
+      (setq tol (getreal "\nDuplicate XY tolerance (m) <0.05>: "))
+      (if (or (null tol) (<= tol 0.0)) (setq tol 0.05))
+      (setq pts '() i 0 hits 0)
+      (while (< i (sslength ss))
+        (setq pts (cons (cdr (assoc 10 (entget (ssname ss i)))) pts)
+              i (1+ i))
+      )
+      (setq i 0)
+      (while (< i (length pts))
+        (setq p1 (nth i pts) j (1+ i))
+        (while (< j (length pts))
+          (setq p2 (nth j pts))
+          (if (< (distance (list (car p1) (cadr p1)) (list (car p2) (cadr p2))) tol)
+            (progn
+              (entmake (list '(0 . "CIRCLE") (cons 8 lyr) (cons 10 p2) (cons 40 (* *SP:TEXT-HT* 1.2))))
+              (setq hits (1+ hits))
+            )
+          )
+          (setq j (1+ j))
+        )
+        (setq i (1+ i))
+      )
+      (princ (strcat "\n[SurveyPro QC] Scanned " (itoa (length pts)) " points | Duplicate pairs flagged: " (itoa hits)))
+    )
+    (princ "\n[SurveyPro QC] No POINT entities found.")
+  )
+  (sp:end-cmd)
+)
+
+;; 9. Boundary Selection
+(defun c:SP_BOUNDARY ( / pt lyr)
+  (sp:begin-cmd)
+  (setq lyr (sp:ensure-layer "BOUNDARY" 4))
+  (setvar "CLAYER" lyr)
+  (setq pt (getpoint "\nPick interior point for boundary polyline: "))
+  (if pt
+    (vl-cmdf "_.-BOUNDARY" pt "")
+  )
+  (sp:end-cmd)
+)
+
+;; 10. Object Cleanup
+(defun c:SP_CLEANUP ( / ss i ent ed p1 p2 delCnt)
+  (sp:begin-cmd)
+  (setq ss (ssget "X" '((0 . "LINE"))) delCnt 0)
+  (if ss
+    (progn
+      (setq i 0)
+      (while (< i (sslength ss))
+        (setq ent (ssname ss i)
+              ed  (entget ent)
+              p1  (cdr (assoc 10 ed))
+              p2  (cdr (assoc 11 ed)))
+        (if (< (distance p1 p2) 1e-6)
+          (progn (entdel ent) (setq delCnt (1+ delCnt)))
+        )
+        (setq i (1+ i))
+      )
+    )
+  )
+  (vl-cmdf "_.-PURGE" "_ALL" "*" "_N")
+  (princ (strcat "\n[SurveyPro Cleanup] Removed " (itoa delCnt) " zero-length lines and purged unused defs."))
+  (sp:end-cmd)
+)
+
+(princ "\n[SurveyPro] CAD_Automation.lsp loaded.")
+(princ)

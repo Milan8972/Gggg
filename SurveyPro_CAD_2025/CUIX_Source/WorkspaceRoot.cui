@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkspaceRoot>
+  <WorkspaceConfigRoot>
+    <Workspace UID="WS_SURVEYPRO_2025" Name="SURVEYPRO 2025" DefaultWorkspace="false">
+      <WSRibbonRoot Display="Show">
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_HOME" Show="true" />
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_COORDINATE" Show="true" />
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_SURVEY" Show="true" />
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_ROAD_ENGINEERING" Show="true" />
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_CAD_TOOLS" Show="true" />
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_IMPORT_EXPORT" Show="true" />
+        <WSRibbonTabSourceReference MenuGroup="SURVEYPRO" TabId="RTS_SETTINGS" Show="true" />
+      </WSRibbonRoot>
+      <WSToolbars>
+        <WSToolbar MenuGroup="SURVEYPRO" UID="TB_SURVEYPRO_MAIN" Show="true" />
+      </WSToolbars>
+    </Workspace>
+  </WorkspaceConfigRoot>
+</WorkspaceRoot>

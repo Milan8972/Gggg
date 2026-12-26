@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ToolbarRoot>
+  <Toolbar ToolbarOrient="floating" ToolbarVisible="show" xval="120" yval="180" rows="1" UID="TB_SURVEYPRO_MAIN">
+    <Alias>SP_TOOLBAR_MAIN</Alias>
+    <Name>SurveyPro Quick Tools</Name>
+        <ToolbarButton IsSeparator="false" UID="TBB_home_load">
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Load SurveyPro</Name>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_load" />
+          </MenuItem>
+        </ToolbarButton>
+        <ToolbarButton IsSeparator="true" />
+        <ToolbarButton IsSeparator="false" UID="TBB_home_coord_disp">
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Coordinate Display</Name>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_coord_disp" />
+          </MenuItem>
+        </ToolbarButton>
+        <ToolbarButton IsSeparator="false" UID="TBB_home_pt_create">
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Point Creation</Name>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_pt_create" />
+          </MenuItem>
+        </ToolbarButton>
+        <ToolbarButton IsSeparator="false" UID="TBB_home_dist">
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Distance Calculator</Name>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_dist" />
+          </MenuItem>
+        </ToolbarButton>
+        <ToolbarButton IsSeparator="false" UID="TBB_home_area">
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Area Calculator</Name>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_area" />
+          </MenuItem>
+        </ToolbarButton>
+        <ToolbarButton IsSeparator="false" UID="TBB_home_settings">
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name>Settings</Name>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_home_settings" />
+          </MenuItem>
+        </ToolbarButton>
+  </Toolbar>
+</ToolbarRoot>

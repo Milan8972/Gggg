@@ -1,0 +1,85 @@
+// SurveyPro CAD 2025 — Classic Menu & Toolbar Source (SurveyPro.mnu)
+// Workspace: SURVEYPRO 2025 | Units: Meters | Format: P,E,N,Z,D
+// Load inside AutoCAD via MENU / CUILOAD if rebuilding or transferring manually.
+
+***MENUGROUP=SURVEYPRO
+
+***POP12
+  [SurveyPro]
+  [->HOME]
+    [Load SurveyPro]^C^C^PSP_MAIN 
+    [Coordinate Display]^C^C^PSP_COORD_DISP 
+    [Point Creation]^C^C^PSP_PT_CREATE 
+    [Distance Calculator]^C^C^PSP_DIST 
+    [Area Calculator]^C^C^PSP_AREA 
+    [<-Settings]^C^C^PSP_SETTINGS 
+  [->COORDINATE]
+    [Point Coordinate]^C^C^PSP_PT_COORD 
+    [Point to Point Distance]^C^C^PSP_P2P_DIST 
+    [Bearing and Azimuth]^C^C^PSP_BEARING 
+    [Azimuth Tool]^C^C^PSP_AZIMUTH 
+    [Coordinate Conversion]^C^C^PSP_COORD_CONV 
+    [UTM Zone Conversion]^C^C^PSP_UTM_ZONE_CONV 
+    [Coordinate Label]^C^C^PSP_COORD_LABEL 
+    [<-Export Coordinates]^C^C^PSP_EXP_COORDS 
+  [->SURVEY]
+    [Traverse Calculation]^C^C^PSP_TRAVERSE 
+    [Bowditch Adjustment]^C^C^PSP_BOWDITCH 
+    [Transit Rule]^C^C^PSP_TRANSIT 
+    [Level Calculation]^C^C^PSP_LEVEL 
+    [RL Calculation]^C^C^PSP_RL_CALC 
+    [HI Method]^C^C^PSP_HI_METHOD 
+    [Profile Generation]^C^C^PSP_PROFILE 
+    [Cross Section Generation]^C^C^PSP_CROSS_SECTION 
+    [<-Offset Calculation]^C^C^PSP_OFFSET 
+  [->ROAD ENGINEERING]
+    [Chainage Generation]^C^C^PSP_CHAINAGE 
+    [Alignment Stationing]^C^C^PSP_ALIGN_STATION 
+    [Left Offset]^C^C^PSP_LEFT_OFFSET 
+    [Right Offset]^C^C^PSP_RIGHT_OFFSET 
+    [Road Cross Section]^C^C^PSP_ROAD_XS 
+    [L-Section]^C^C^PSP_LSECTION 
+    [Road Profile]^C^C^PSP_ROAD_PROFILE 
+    [Super Elevation]^C^C^PSP_SUPERELEV 
+    [Earthwork Calculation]^C^C^PSP_EARTHWORK 
+    [Cut and Fill Calculation]^C^C^PSP_CUT_FILL 
+    [Volume Calculation]^C^C^PSP_VOLUME 
+    [<-Road Quantity Estimation]^C^C^PSP_ROAD_QTY 
+  [->CAD TOOLS]
+    [Join Lines]^C^C^PSP_JOIN_LINES 
+    [Polyline Tools]^C^C^PSP_PLINE_TOOLS 
+    [Layer Manager]^C^C^PSP_LAYER_MGR 
+    [Block Manager]^C^C^PSP_BLOCK_MGR 
+    [Text Alignment]^C^C^PSP_TEXT_ALIGN 
+    [Automatic Numbering]^C^C^PSP_AUTO_NUM 
+    [Point Renumbering]^C^C^PSP_RENUMBER 
+    [Duplicate Point Detection]^C^C^PSP_DUP_DETECT 
+    [Boundary Selection]^C^C^PSP_BOUNDARY 
+    [<-Object Cleanup]^C^C^PSP_CLEANUP 
+  [->IMPORT / EXPORT]
+    [Import Excel]^C^C^PSP_IMP_EXCEL 
+    [Import CSV]^C^C^PSP_IMP_CSV 
+    [Export Excel]^C^C^PSP_EXP_EXCEL 
+    [Export CSV]^C^C^PSP_EXP_CSV 
+    [Import DXF]^C^C^PSP_IMP_DXF 
+    [Export DXF]^C^C^PSP_EXP_DXF 
+    [Export KML]^C^C^PSP_EXP_KML 
+    [<-Export KMZ]^C^C^PSP_EXP_KMZ 
+  [->SETTINGS]
+    [Unit Settings]^C^C^PSP_UNIT_SETTINGS 
+    [Coordinate Settings]^C^C^PSP_COORD_SETTINGS 
+    [UTM Zone Settings]^C^C^PSP_UTM_SETTINGS 
+    [Layer Settings]^C^C^PSP_LAYER_SETTINGS 
+    [Text Settings]^C^C^PSP_TEXT_SETTINGS 
+    [Load All Tools]^C^C^PSP_LOAD_ALL 
+    [<-About SurveyPro]^C^C^PSP_ABOUT 
+
+***TOOLBARS
+**TB_SURVEYPRO_MAIN
+  [Toolbar("SurveyPro Quick Tools", _Floating, _Show, 120, 180, 1)]
+  [Button("Load SurveyPro", "sp_home_load_16.png", "sp_home_load_32.png")]^C^C^PSP_MAIN 
+  [Button("Coordinate Display", "sp_home_coord_disp_16.png", "sp_home_coord_disp_32.png")]^C^C^PSP_COORD_DISP 
+  [Button("Point Creation", "sp_home_pt_create_16.png", "sp_home_pt_create_32.png")]^C^C^PSP_PT_CREATE 
+  [Button("Distance Calculator", "sp_home_dist_16.png", "sp_home_dist_32.png")]^C^C^PSP_DIST 
+  [Button("Area Calculator", "sp_home_area_16.png", "sp_home_area_32.png")]^C^C^PSP_AREA 
+  [Button("Settings", "sp_home_settings_16.png", "sp_home_settings_32.png")]^C^C^PSP_SETTINGS 
