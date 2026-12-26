@@ -245,11 +245,35 @@ async function main() {
   });
   writeFileEnsure(path.join(releaseDir, 'SurveyPro_CAD_2025.zip'), zipBytes);
 
+  // Assemble standalone decompiled source archive (no compiled binaries)
+  const decompZip = new JSZip();
+  const decompRoot = decompZip.folder('SurveyPro_Decompiled')!;
+  for (const [partName, xml] of Object.entries(cuixParts)) {
+    decompRoot.file(`CUIX_Source/${partName}`, xml);
+  }
+  for (const [relPath, src] of Object.entries(lispModules)) {
+    decompRoot.file(relPath, src);
+  }
+  for (const [rel, content] of menuFiles) {
+    decompRoot.file(rel, content);
+  }
+  for (const btn of SURVEY_BUTTONS) {
+    decompRoot.file(`Icons/${btn.iconCategory}/${btn.iconKey}_16.png`, generateNodePngIcon(16, btn.accentHex));
+    decompRoot.file(`Icons/${btn.iconCategory}/${btn.iconKey}_32.png`, generateNodePngIcon(32, btn.accentHex));
+  }
+  const decompBytes = await decompZip.generateAsync({
+    type: 'uint8array',
+    compression: 'DEFLATE',
+    compressionOptions: { level: 6 },
+  });
+  writeFileEnsure(path.join(releaseDir, 'SurveyPro_Decompiled.zip'), decompBytes);
+
   console.log(
     `Generated SurveyPro_CAD_2025/ (${SURVEY_BUTTONS.length} commands, ${SURVEY_BUTTONS.length * 2} PNG icons, ${Object.keys(cuixParts).length} decompiled CUIX XML parts)`,
   );
   console.log(`  release/SurveyPro.cuix          : ${(cuixBytes.byteLength / 1024).toFixed(1)} KB`);
   console.log(`  release/SurveyPro_CAD_2025.zip  : ${(zipBytes.byteLength / 1024).toFixed(1)} KB`);
+  console.log(`  release/SurveyPro_Decompiled.zip: ${(decompBytes.byteLength / 1024).toFixed(1)} KB`);
   console.log(`  release/Installation_Guide.pdf  : ${(installPdf.byteLength / 1024).toFixed(1)} KB`);
   console.log(`  release/Command_Reference.pdf   : ${(commandPdf.byteLength / 1024).toFixed(1)} KB`);
 }
