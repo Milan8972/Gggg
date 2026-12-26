@@ -29,7 +29,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Type-check
         run: npm run lint
@@ -40,10 +40,13 @@ jobs:
       - name: Package built web app
         run: |
           mkdir -p release
-          cd dist && zip -r ../release/SurveyPro_Web_App.zip .
+          (cd dist && zip -r -q ../release/SurveyPro_Web_App.zip .)
 
       - name: Generate SurveyPro CAD 2025 package & decompiled assets
         run: npm run release:assets
+
+      - name: Verify release artifacts
+        run: ls -lh release/
 
       - name: Resolve release tag
         id: release_tag
@@ -59,6 +62,8 @@ jobs:
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ steps.release_tag.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -67,6 +72,7 @@ jobs:
           draft: false
           prerelease: false
           make_latest: 'true'
+          fail_on_unmatched_files: true
           files: |
             release/SurveyPro_CAD_2025.zip
             release/SurveyPro_Decompiled.zip
